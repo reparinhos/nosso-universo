@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8dfe5">
+<title>Nosso cantinho 💗</title>
+<style>
+:root{--rose:#e88da5;--ink:#59464b;--paper:#fffaf5;--pink:#f9e5e9;--cream:#f6eddf}
+*{box-sizing:border-box}body{margin:0;background:#f4e8e4;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 16px;background:#9e536a;color:white;box-shadow:0 3px 0 #7e4054}
+.toolbar{position:sticky;top:0;z-index:10;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:#fffaf0ed;backdrop-filter:blur(8px);border-bottom:1px solid #ead4d4}
+.toolbar button{font:600 13px system-ui}.toolbar .light{background:#fff;color:#8b4d61;border:1px solid #e7c5ce;box-shadow:none}
+.hint{width:100%;text-align:center;font:12px system-ui;color:#876b70;margin:0}
+.book{max-width:900px;margin:28px auto;padding:18px}
+.page{position:relative;overflow:hidden;min-height:570px;margin:0 auto 28px;padding:clamp(24px,5vw,54px);background:var(--paper);border:1px solid #eadbd0;border-radius:5px;box-shadow:0 12px 30px #76535b20}
+.page:before{content:"";position:absolute;inset:10px;border:1px dashed #e8c7ca;pointer-events:none}
+.cover{background:linear-gradient(145deg,#f7dce3,#fff4e9 65%,#f3d8d0);text-align:center;display:grid;place-items:center;min-height:640px}
+.cover-inner{position:relative;z-index:1}.eyebrow{font:12px system-ui;letter-spacing:4px;text-transform:uppercase;color:#a35d70}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.02;margin:18px 0;color:#914d64;font-weight:normal}
+h2{font-size:clamp(30px,5vw,44px);font-weight:normal;color:#9a5369;margin:4px 0 20px}
+.subtitle{font-style:italic;font-size:20px}.date{font:13px system-ui;letter-spacing:2px;margin-top:28px;color:#9b6a72}
+.heart{font-size:40px;display:inline-block;animation:pulse 1.8s infinite}.sparkle{position:absolute;font-size:25px;animation:float 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}@keyframes float{50%{transform:translateY(-13px) rotate(12deg)}}
+.section-label{font:11px system-ui;letter-spacing:3px;text-transform:uppercase;color:#bd8290}
+.story{font-size:20px;line-height:1.7;max-width:690px}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;margin:25px 0}
+.polaroid{background:white;padding:12px 12px 35px;box-shadow:0 5px 16px #50343b22;transform:rotate(-2deg);position:relative}
+.polaroid:nth-child(2){transform:rotate(2deg);margin-top:28px}
+.polaroid img{width:100%;height:220px;object-fit:cover;background:#f3e3e2;display:block}
+.caption{text-align:center;font-size:16px;font-style:italic;margin-top:12px}
+.photo-placeholder{height:220px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#f6e9e7,#f6e9e7 10px,#f1dfdf 10px,#f1dfdf 20px);font:13px system-ui;color:#956c75;text-align:center;padding:10px}
+.note{background:#fff0d9;padding:25px 28px;transform:rotate(-1deg);box-shadow:0 5px 15px #50343b18;font-size:20px;line-height:1.7;position:relative;margin:28px auto;max-width:650px}
+.note:after{content:"♥";position:absolute;right:18px;top:8px;color:#d77c91;font-size:22px}
+.tape{position:absolute;top:18px;left:38%;width:90px;height:25px;background:#e9b8bd99;transform:rotate(-5deg)}
+.quote{font-size:clamp(25px,4vw,38px);line-height:1.5;text-align:center;font-style:italic;color:#94556b;margin:55px auto;max-width:650px}
+.footer{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:13px;color:#b1848a}
+.editing [contenteditable="true"]{outline:2px dashed #d78da0;outline-offset:4px;border-radius:3px}
+.photo-tools{display:flex;justify-content:center;margin-top:8px}.photo-tools label{font:12px system-ui;color:#8e5265;text-decoration:underline;cursor:pointer}.photo-tools input{display:none}
+[hidden]{display:none!important}
+@media(max-width:600px){.book{padding:9px;margin:12px auto}.page{min-height:520px;padding:30px 23px;margin-bottom:17px}.photo-grid{gap:13px}.polaroid{padding:8px 8px 27px}.polaroid img,.photo-placeholder{height:150px}.caption{font-size:13px}.story{font-size:18px}.toolbar{gap:6px}.toolbar button{padding:9px 12px}}
+@media print{.toolbar,.photo-tools{display:none!important}.book{margin:0;padding:0}.page{break-after:page;box-shadow:none;margin:0;border:0;min-height:100vh}}
+</style>
+</head>
+<body>
+<nav class="toolbar" id="toolbar">
+<button id="editBtn">✏️ Personalizar</button>
+<button class="light" id="photoBtn">📷 Trocar fotos</button>
+<button class="light" id="saveBtn">💾 Salvar alterações</button>
+<button id="exportBtn">💌 Preparar para enviar</button>
+<p class="hint" id="hint">Toque em “Personalizar” para editar os textos. As alterações ficam salvas neste aparelho.</p>
+</nav>
+<main class="book" id="book">
+<section class="page cover">
+<span class="sparkle" style="top:12%;left:13%">✦</span><span class="sparkle" style="top:20%;right:13%;animation-delay:1s">♡</span>
+<div class="cover-inner">
+<div class="eyebrow" contenteditable="false">um pedacinho da nossa história</div>
+<div class="heart">♥</div>
+<h1 contenteditable="false" data-key="title">Nós dois</h1>
+<p class="subtitle" contenteditable="false" data-key="subtitle">Meu lugar favorito é ao seu lado.</p>
+<p class="date" contenteditable="false" data-key="date">DESDE O NOSSO PRIMEIRO CAPÍTULO</p>
+</div><span class="sparkle" style="bottom:13%;left:18%;animation-delay:2s">♡</span><span class="sparkle" style="bottom:17%;right:17%;animation-delay:.5s">✧</span>
+</section>
+<section class="page">
+<div class="section-label">01 · o começo de tudo</div>
+<h2 contenteditable="false" data-key="beginTitle">A nossa história</h2>
+<p class="story" contenteditable="false" data-key="beginText">Toda história bonita tem um começo. A nossa é feita de encontros, conversas, risadas, aprendizados e de tantos pequenos momentos que, juntos, viraram algo enorme. Se eu pudesse voltar no tempo, escolheria encontrar você de novo.</p>
+<div class="photo-grid">
+<div class="polaroid"><div class="photo-placeholder" data-placeholder="photo1">Sua primeira foto aqui 📷</div><img data-photo="photo1" hidden alt="Nossa foto 1"><div class="caption" contenteditable="false" data-key="caption1">Um dos meus dias favoritos</div><div class="photo-tools" hidden><label>Escolher foto<input type="file" accept="image/*" data-upload="photo1"></label></div></div>
+<div class="polaroid"><div class="photo-placeholder" data-placeholder="photo2">Mais uma lembrança 📷</div><img data-photo="photo2" hidden alt="Nossa foto 2"><div class="caption" contenteditable="false" data-key="caption2">Aquele sorriso que eu amo</div><div class="photo-tools" hidden><label>Escolher foto<input type="file" accept="image/*" data-upload="photo2"></label></div></div>
+</div>
+</section>
+<section class="page">
+<div class="section-label">02 · coisas que amo em você</div>
+<h2 contenteditable="false" data-key="loveTitle">Se eu fosse listar...</h2>
+<div class="note"><span class="tape"></span><div contenteditable="false" data-key="loveText">Eu amo seu jeito, sua força, seu sorriso e a maneira como você transforma os dias comuns em lembranças especiais. Amo até as nossas pequenas manias. E, principalmente, amo poder dividir a vida com você.</div></div>
+<p class="quote" contenteditable="false" data-key="quote">“Entre tantas possibilidades, que sorte a minha ter encontrado você.”</p>
+<div class="photo-grid">
+<div class="polaroid"><div class="photo-placeholder" data-placeholder="photo3">Uma foto que faz sorrir 📷</div><img data-photo="photo3" hidden alt="Nossa foto 3"><div class="caption" contenteditable="false" data-key="caption3">Meu sorriso preferido</div><div class="photo-tools" hidden><label>Escolher foto<input type="file" accept="image/*" data-upload="photo3"></label></div></div>
+<div class="polaroid"><div class="photo-placeholder" data-placeholder="photo4">Um momento especial 📷</div><img data-photo="photo4" hidden alt="Nossa foto 4"><div class="caption" contenteditable="false" data-key="caption4">Mais um capítulo nosso</div><div class="photo-tools" hidden><label>Escolher foto<input type="file" accept="image/*" data-upload="photo4"></label></div></div>
+</div>
+</section>
+<section class="page cover" style="min-height:570px">
+<div class="cover-inner">
+<div class="section-label">03 · e ainda tem tanto pela frente</div>
+<div class="heart">♡</div>
+<h2 contenteditable="false" data-key="finalTitle">Ainda escolheria você</h2>
+<p class="quote" contenteditable="false" data-key="finalText">Que a gente continue colecionando histórias, descobrindo lugares, superando os dias difíceis e celebrando os felizes. Obrigado por ser minha companheira nessa aventura.</p>
+<p class="subtitle" contenteditable="false" data-key="signature">Com todo meu amor, sempre. ❤️</p>
+</div><div class="footer">feito com carinho, só para nós dois</div>
+</section>
+</main>
+<script>
+(()=>{
+const book=document.getElementById('book'), hint=document.getElementById('hint');
+let editing=false, photos={};
+const keys=[...document.querySelectorAll('[data-key]')];
+function save(){
+ const data={}; keys.forEach(el=>data[el.dataset.key]=el.innerHTML);
+ localStorage.setItem('scrapbook-texts',JSON.stringify(data));
+ localStorage.setItem('scrapbook-photos',JSON.stringify(photos));
+ hint.textContent='Alterações salvas neste aparelho. 💗';
+}
+function load(){
+ try{const data=JSON.parse(localStorage.getItem('scrapbook-texts')||'{}');keys.forEach(el=>{if(data[el.dataset.key])el.innerHTML=data[el.dataset.key]})}catch(e){}
+ try{photos=JSON.parse(localStorage.getItem('scrapbook-photos')||'{}')}catch(e){photos={}}
+ Object.entries(photos).forEach(([key,src])=>showPhoto(key,src));
+}
+function showPhoto(key,src){
+ const img=document.querySelector(`[data-photo="${key}"]`), ph=document.querySelector(`[data-placeholder="${key}"]`);
+ if(img&&ph){img.src=src;img.hidden=false;ph.hidden=true}
+}
+document.getElementById('editBtn').onclick=()=>{
+ editing=!editing;document.body.classList.toggle('editing',editing);
+ keys.forEach(el=>el.contentEditable=editing?'true':'false');
+ document.querySelectorAll('.photo-tools').forEach(el=>el.hidden=!editing);
+ document.getElementById('editBtn').textContent=editing?'✓ Concluir edição':'✏️ Personalizar';
+ hint.textContent=editing?'Toque nos textos para editar. Use “Escolher foto” para trocar as imagens.':'Edição encerrada. Salve suas alterações.';
+ if(!editing)save();
+};
+document.querySelectorAll('[data-upload]').forEach(input=>input.addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{photos[input.dataset.upload]=reader.result;showPhoto(input.dataset.upload,reader.result);save()};reader.readAsDataURL(file);
+}));
+document.getElementById('photoBtn').onclick=()=>{if(!editing)document.getElementById('editBtn').click();document.querySelector('.photo-tools label').scrollIntoView({behavior:'smooth',block:'center'});hint.textContent='Entre no modo de edição e escolha as fotos nos espaços do álbum.'};
+document.getElementById('saveBtn').onclick=save;
+document.getElementById('exportBtn').onclick=()=>{
+ if(editing){editing=false;document.body.classList.remove('editing');keys.forEach(el=>el.contentEditable='false');document.querySelectorAll('.photo-tools').forEach(el=>el.remove());}
+ save();
+ const clone=document.documentElement.cloneNode(true);
+ clone.querySelector('#toolbar')?.remove();
+ clone.querySelectorAll('.photo-tools').forEach(el=>el.remove());
+ clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+ clone.querySelectorAll('[data-placeholder]').forEach(el=>el.remove());
+ clone.querySelectorAll('[data-photo]').forEach(el=>{el.hidden=false;const key=el.dataset.photo;if(photos[key])el.src=photos[key];});
+ clone.querySelectorAll('[hidden]').forEach(el=>{if(el.tagName==='IMG'&&el.src)el.hidden=false});
+ const script=clone.querySelector('script');if(script)script.remove();
+ const final='<!DOCTYPE html>\n'+clone.outerHTML;
+ const blob=new Blob([final],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='nosso-scrapbook.html';a.click();URL.revokeObjectURL(url);
+ hint.textContent='Presente pronto! Envie o arquivo “nosso-scrapbook.html” para ela. 💌';
+};
+load();
+})();
+</script>
+</body></html>
