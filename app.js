@@ -2,10 +2,25 @@
 const photos = [
    {src:"assets/fotos/foto1.jpg",caption:"Nosso primeiro passeio",category:"special"},
    {src:"assets/fotos/foto2.jpg",caption:"Aquela viagem",category:"travel"},
-  // {src:"assets/fotos/foto-03.jpg",caption:"Um dia comum",category:"everyday"},
+   {src:"assets/fotos/foto3.jpg",caption:"Um dia comum",category:"everyday"},
+   {src:"assets/fotos/foto4.jpg",caption:"Aquela viagem",category:"special"},
+   {src:"assets/fotos/foto5.jpg",caption:"Aquela viagem",category:"special"},
+   {src:"assets/fotos/foto6.jpg",caption:"Aquela viagem",category:"special"},
+   {src:"assets/fotos/foto7.jpg",caption:"Aquela viagem",category:"special"},
+   {src:"assets/fotos/foto8.jpg",caption:"Aquela viagem",category:"special"},
+   {src:"assets/fotos/foto9.jpg",caption:"Aquela viagem",category:"special"},
+   {src:"assets/fotos/foto10.jpg",caption:"Aquela viagem",category:"special"},
+   {src:"assets/fotos/foto11.jpg",caption:"Aquela viagem",category:"special"},
+   {src:"assets/fotos/foto12.jpg",caption:"Aquela viagem",category:"special"},
 ];
 const videos = [
-  // {src:"assets/videos/video-01.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
+   {src:"assets/videos/video-01.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
+   {src:"assets/videos/video-02.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
+   {src:"assets/videos/video-03.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
+   {src:"assets/videos/video-04.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
+   {src:"assets/videos/video-05.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
+   {src:"assets/videos/video-06.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
+   {src:"assets/videos/video-07.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
 ];
 const $=s=>document.querySelector(s);
 let shown=[],active=0;
