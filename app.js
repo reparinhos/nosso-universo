@@ -1,7 +1,7 @@
 // Adicione aqui as fotos e vídeos que você enviar para as pastas assets.
 const photos = [
-  // {src:"assets/fotos/foto-01.jpg",caption:"Nosso primeiro passeio",category:"special"},
-  // {src:"assets/fotos/foto-02.jpg",caption:"Aquela viagem",category:"travel"},
+   {src:"assets/fotos/foto1.jpg",caption:"Nosso primeiro passeio",category:"special"},
+   {src:"assets/fotos/foto2.jpg",caption:"Aquela viagem",category:"travel"},
   // {src:"assets/fotos/foto-03.jpg",caption:"Um dia comum",category:"everyday"},
 ];
 const videos = [
