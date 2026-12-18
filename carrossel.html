@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Botão com Carrossel de Fotos</title>
+  <style>
+    /* ===== ESTILOS GERAIS (pode remover o body se for colar num site que já tem CSS) ===== */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      background-color: #f4f4f9;
+      box-sizing: border-box;
+    }
+
+    /* ===== CONTAINER DO COMPONENTE ===== */
+    .galeria-wrapper {
+      width: 100%;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    /* ===== BOTÃO PRINCIPAL ===== */
+    .btn-abrir-carrossel {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-abrir-carrossel:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .btn-abrir-carrossel:active {
+      transform: translateY(0);
+    }
+
+    /* ===== ÁREA QUE ABRE COM ANIMAÇÃO ===== */
+    .carrossel-collapse {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s ease, opacity 0.4s ease, margin-top 0.4s ease;
+    }
+
+    .carrossel-collapse.aberto {
+      max-height: 700px; /* Espaço suficiente para o carrossel */
+      opacity: 1;
+      margin-top: 24px;
+    }
+
+    /* ===== ESTRUTURA DO CARROSSEL ===== */
+    .carrossel {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+      background-color: #111;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .carrossel-track {
+      display: flex;
+      transition: transform 0.4s ease-in-out;
+    }
+
+    .carrossel-slide {
+      min-width: 100%;
+      height: 420px; /* Altura das fotos no PC */
+      position: relative;
+    }
+
+    .carrossel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Contador no canto (ex: 1 / 10) */
+    .carrossel-contador {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      z-index: 2;
+    }
+
+    /* ===== SETAS ANTERIOR / PRÓXIMA ===== */
+    .carrossel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s;
+      z-index: 2;
+    }
+
+    .carrossel-btn:hover {
+      background-color: rgba(0, 0, 0, 0.85);
+    }
+
+    .carrossel-btn.prev {
+      left: 12px;
+    }
+
+    .carrossel-btn.next {
+      right: 12px;
+    }
+
+    /* ===== BOLINHAS INDICADORAS (DOTS) ===== */
+    .carrossel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 10px;
+      background-color: #ffffff;
+      border-radius: 0 0 12px 12px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #cbd5e1;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .dot.ativo {
+      background-color: #2563eb;
+      transform: scale(1.2);
+    }
+
+    /* ===== RESPONSIVO PARA CELULAR ===== */
+    @media (max-width: 600px) {
+      .carrossel-slide {
+        height: 260px;
+      }
+
+      .carrossel-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="galeria-wrapper">
+    <!-- Botão que abre/fecha o carrossel -->
+    <button id="toggleCarrossel" class="btn-abrir-carrossel" aria-expanded="false">
+      Ver Galeria de Fotos (10)
+    </button>
+
+    <!-- Espaço do carrossel -->
+    <div id="carrosselCollapse" class="carrossel-collapse">
+      <div class="carrossel">
+        <div id="carrosselContador" class="carrossel-contador">1 / 10</div>
+
+        <button id="btnPrev" class="carrossel-btn prev" aria-label="Foto anterior">&#10094;</button>
+        <button id="btnNext" class="carrossel-btn next" aria-label="Próxima foto">&#10095;</button>
+
+        <!-- ===== TROQUE OS LINKS "src" PELAS SUAS 10 FOTOS ===== -->
+        <div id="carrosselTrack" class="carrossel-track">
+          <div class="carrossel-slide"><img src="https://picsum.photos/id/1015/800/450" alt="Foto 1"></div>
+          <div class="carrossel-slide"><img src="https://picsum.photos/id/1016/800/450" alt="Foto 2"></div>
+          <div class="carrossel-slide"><img src="https://picsum.photos/id/1018/800/450" alt="Foto 3"></div>
+          <div class="carrossel-slide"><img src="https://picsum.photos/id/1025/800/450" alt="Foto 4"></div>
+          <div class="carrossel-slide"><img src="https://picsum.photos/id/1035/800/450" alt="Foto 5"></div>
+          <div class="carrossel-slide"><img src="https://picsum.photos/id/1036/800/450" alt="Foto 6"></div>
+          <div class="carrossel-slide"><img src="https://picsum.photos/id/1040/800/450" alt="Foto 7"></div>
+          <div class="carrossel-slide"><img src="https://picsum.photos/id/1043/800/450" alt="Foto 8"></div>
+          <div class="carrossel-slide"><img src="https://picsum.photos/id/1050/800/450" alt="Foto 9"></div>
+          <div class="carrossel-slide"><img src="https://picsum.photos/id/1060/800/450" alt="Foto 10"></div>
+        </div>
+
+        <!-- Bolinhas criadas automaticamente pelo JS -->
+        <div id="carrosselDots" class="carrossel-dots"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btnToggle = document.getElementById('toggleCarrossel');
+      const collapse = document.getElementById('carrosselCollapse');
+      const track = document.getElementById('carrosselTrack');
+      const slides = track.querySelectorAll('.carrossel-slide');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const dotsContainer = document.getElementById('carrosselDots');
+      const contador = document.getElementById('carrosselContador');
+
+      let indexAtual = 0;
+      const totalSlides = slides.length;
+
+      // Cria as 10 bolinhas indicadoras
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.classList.add('dot');
+        dot.setAttribute('aria-label', `Ir para foto ${i + 1}`);
+        if (i === 0) dot.classList.add('ativo');
+        dot.addEventListener('click', () => irParaSlide(i));
+        dotsContainer.appendChild(dot);
+      }
+
+      const dots = dotsContainer.querySelectorAll('.dot');
+
+      function atualizarCarrossel() {
+        track.style.transform = `translateX(-${indexAtual * 100}%)`;
+        contador.textContent = `${indexAtual + 1} / ${totalSlides}`;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('ativo', i === indexAtual);
+        });
+      }
+
+      function irParaSlide(novoIndex) {
+        if (novoIndex < 0) {
+          indexAtual = totalSlides - 1;
+        } else if (novoIndex >= totalSlides) {
+          indexAtual = 0;
+        } else {
+          indexAtual = novoIndex;
+        }
+        atualizarCarrossel();
+      }
+
+      // Abrir / Fechar o espaço do carrossel
+      btnToggle.addEventListener('click', () => {
+        const estaAberto = collapse.classList.toggle('aberto');
+        btnToggle.setAttribute('aria-expanded', estaAberto);
+        btnToggle.textContent = estaAberto ? 'Fechar Galeria' : `Ver Galeria de Fotos (${totalSlides})`;
+      });
+
+      // Setas
+      btnNext.addEventListener('click', () => irParaSlide(indexAtual + 1));
+      btnPrev.addEventListener('click', () => irParaSlide(indexAtual - 1));
+
+      // Navegação pelo teclado (quando estiver aberto)
+      document.addEventListener('keydown', (e) => {
+        if (!collapse.classList.contains('aberto')) return;
+        if (e.key === 'ArrowRight') irParaSlide(indexAtual + 1);
+        if (e.key === 'ArrowLeft') irParaSlide(indexAtual - 1);
+      });
+
+      // Suporte a arrastar com o dedo (swipe) no celular
+      let touchStartX = 0;
+      track.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      track.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) irParaSlide(indexAtual + 1);
+          else irParaSlide(indexAtual - 1);
+        }
+      }, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>
