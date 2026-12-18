@@ -1,26 +1,26 @@
 // Adicione aqui as fotos e vídeos que você enviar para as pastas assets.
 const photos = [
-   {src:"assets/fotos/foto1.jpg",caption:"Nosso primeiro passeio",category:"special"},
-   {src:"assets/fotos/foto2.jpg",caption:"Aquela viagem",category:"travel"},
+   {src:"assets/fotos/foto1.jpg",caption:"Minha vida.",category:"special"},
+   {src:"assets/fotos/foto2.jpg",caption:"Primeiro passeio",category:"travel"},
    {src:"assets/fotos/foto3.jpg",caption:"Um dia comum",category:"everyday"},
    {src:"assets/fotos/foto4.jpg",caption:"Aquela viagem",category:"special"},
-   {src:"assets/fotos/foto5.jpg",caption:"Aquela viagem",category:"special"},
+   {src:"assets/fotos/foto5.jpg",caption:"Aquele momento gostoso",category:"special"},
    {src:"assets/fotos/foto6.jpg",caption:"Aquela viagem",category:"special"},
    {src:"assets/fotos/foto7.jpg",caption:"Aquela viagem",category:"special"},
    {src:"assets/fotos/foto8.jpg",caption:"Aquela viagem",category:"special"},
    {src:"assets/fotos/foto9.jpg",caption:"Aquela viagem",category:"special"},
    {src:"assets/fotos/foto10.jpg",caption:"Aquela viagem",category:"special"},
    {src:"assets/fotos/foto11.jpg",caption:"Aquela viagem",category:"special"},
-   {src:"assets/fotos/foto12.jpg",caption:"Aquela viagem",category:"special"},
+   {src:"assets/fotos/foto12.jpg",caption:"entre outras viagens...",category:"special"},
 ];
 const videos = [
-   {src:"assets/videos/video-01.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
-   {src:"assets/videos/video-02.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
-   {src:"assets/videos/video-03.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
-   {src:"assets/videos/video-04.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
-   {src:"assets/videos/video-05.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
-   {src:"assets/videos/video-06.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
-   {src:"assets/videos/video-07.mp4",title:"Nossa viagem",description:"Um dia para guardar."},
+   {src:"assets/videos/video-01.mp4",title:"Adoramos uma pousadinha",description:"Pra curtir juntinhos."},
+   {src:"assets/videos/video-02.mp4",title:"Entre Banhos de Piscinas",description:"Um dia para guardar."},
+   {src:"assets/videos/video-03.mp4",title:"Momentos espontâneos",description:"É assim que eu mais amo."},
+   {src:"assets/videos/video-04.mp4",title:"Uma praia...",description:"só nossa"},
+   {src:"assets/videos/video-05.mp4",title:"Agarradinhos",description:"Como eu mais amo."},
+   {src:"assets/videos/video-06.mp4",title:"Linda",description:"Como sempre."},
+   {src:"assets/videos/video-07.mp4",title:"Entre tantas viagens...",description:"Eu viajo em vc."},
 ];
 const $=s=>document.querySelector(s);
 let shown=[],active=0;
